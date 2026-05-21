@@ -1,0 +1,19 @@
+[Unit]
+Description=DevForge standalone agent workbench
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/shade/projects/devforge
+Environment=NODE_ENV=production
+Environment=PORT=3300
+Environment=HOST=0.0.0.0
+Environment=DEVFORGE_WORKSPACE=/home/shade/projects/financial-dashboard
+Environment=DEVFORGE_WORKSPACE_ALLOWLIST=/home/shade/projects
+EnvironmentFile=/home/shade/.config/devforge/devforge.env
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
